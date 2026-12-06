@@ -1,0 +1,20 @@
+[versions]
+dokka = "2.2.0"
+gitver = "0.2.0"
+kotest = "6.2.6"
+ktlint-plugin = "14.2.0"
+mockk = "1.14.13"
+vanniktechMavenPublish = "0.37.0"
+semver = "3.1.0"
+
+[libraries]
+dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
+dokka-versioning = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
+gitver = { module = "dev.mmauro:gitver", version.ref = "gitver" }
+mockk = { module = "io.mockk:mockk-jvm", version.ref = "mockk" }
+kotest-runner-junit6 = { module = "io.kotest:kotest-runner-junit6", version.ref = "kotest" }
+semver = { module = "io.github.z4kn4fein:semver", version.ref = "semver" }
+
+[plugins]
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }
+mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktechMavenPublish" }

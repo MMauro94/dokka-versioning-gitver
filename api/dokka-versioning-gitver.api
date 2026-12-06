@@ -1,0 +1,94 @@
+public class dev/mmauro/dokkaVersioningGitver/DefaultDokkaVersioningGitVerExtension : dev/mmauro/dokkaVersioningGitver/DokkaVersioningGitVerExtension {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;Ldev/mmauro/gitver/GitVerExtension;)V
+	public fun getDokkaStorage ()Lorg/gradle/api/provider/Property;
+	public fun getVersionFilter ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract interface class dev/mmauro/dokkaVersioningGitver/DokkaVersioningGitVerExtension {
+	public abstract fun getDokkaStorage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVersionFilter ()Lorg/gradle/api/provider/Property;
+}
+
+public final class dev/mmauro/dokkaVersioningGitver/DokkaVersioningGitVerExtensionKt {
+	public static final fun set (Lorg/gradle/api/Project;Lorg/gradle/api/provider/Property;Ldev/mmauro/dokkaVersioningGitver/retention/VersionRetentionConfig;)V
+}
+
+public final class dev/mmauro/dokkaVersioningGitver/DokkaVersioningGitVerPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public abstract interface class dev/mmauro/dokkaVersioningGitver/VersionFilter {
+	public abstract fun filter (Lio/github/z4kn4fein/semver/Version;)Z
+}
+
+public final class dev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy : java/lang/Enum {
+	public static final field KEEP_ALL Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public static final field KEEP_LATEST Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public static final field REMOVE_ALL Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public static fun values ()[Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+}
+
+public final class dev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig {
+	public fun <init> ()V
+	public fun <init> (Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;)V
+	public synthetic fun <init> (Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public final fun copy (Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;)Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;
+	public static synthetic fun copy$default (Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;ILjava/lang/Object;)Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfterFirstStableRelease ()Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig {
+	public fun <init> ()V
+	public fun <init> (Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;)V
+	public synthetic fun <init> (Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public final fun component2 ()Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public final fun copy (Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;)Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;
+	public static synthetic fun copy$default (Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;ILjava/lang/Object;)Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfterRelease ()Ldev/mmauro/dokkaVersioningGitver/retention/AfterReleaseStrategy;
+	public final fun getRetention ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy : java/lang/Enum {
+	public static final field ALL Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public static final field LATEST Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public static fun values ()[Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+}
+
+public final class dev/mmauro/dokkaVersioningGitver/retention/VersionRetentionConfig {
+	public fun <init> ()V
+	public fun <init> (Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;)V
+	public synthetic fun <init> (Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun asVersionFilter (Ljava/util/List;)Ldev/mmauro/dokkaVersioningGitver/VersionFilter;
+	public final fun asVersionFilter (Lorg/gradle/api/Project;)Lorg/gradle/api/provider/Provider;
+	public final fun asVersionFilter (Lorg/gradle/api/provider/Provider;)Lorg/gradle/api/provider/Provider;
+	public final fun component1 ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public final fun component2 ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public final fun component3 ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public final fun component4 ()Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;
+	public final fun component5 ()Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;
+	public final fun copy (Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;)Ldev/mmauro/dokkaVersioningGitver/retention/VersionRetentionConfig;
+	public static synthetic fun copy$default (Ldev/mmauro/dokkaVersioningGitver/retention/VersionRetentionConfig;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;ILjava/lang/Object;)Ldev/mmauro/dokkaVersioningGitver/retention/VersionRetentionConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDevelopmentReleases ()Ldev/mmauro/dokkaVersioningGitver/retention/DevelopmentConfig;
+	public final fun getMajor ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public final fun getMinor ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public final fun getPatch ()Ldev/mmauro/dokkaVersioningGitver/retention/RetentionStrategy;
+	public final fun getPreReleases ()Ldev/mmauro/dokkaVersioningGitver/retention/PreReleaseConfig;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
