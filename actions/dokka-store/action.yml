@@ -1,0 +1,47 @@
+name: Store Dokka documentation
+description: Generate and store versioned Dokka documentation
+
+inputs:
+  dokka-branch:
+    description: Branch used to store documentation
+    required: false
+    default: dokka
+
+  gradle-task:
+    description: Gradle task used to generate Dokka documentation
+    required: false
+    default: dokkaGenerateHtml
+
+runs:
+  using: composite
+  steps:
+    - name: Generate Dokka documentation
+      shell: bash
+      run: ./gradlew ${{ inputs.gradle-task }}
+
+    - name: Extract current version
+      id: version
+      shell: bash
+      run: |
+        VERSION="$(./gradlew printCurrentVersion --quiet)"
+        echo "Current version is $VERSION"
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+    # IMPORTANT: Checkout of Dokka branch is done AFTER generating docs
+    # This way the generated docs DO NOT contain a copy of docs of older versions
+    - name: Checkout documentation branch
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.dokka-branch }}
+        path: dokka
+        fetch-depth: 0
+
+    - name: Store Dokka documentation
+      shell: bash
+      run: ./gradlew storeDokkaHtml
+
+    - name: Commit dokka branch
+      uses: EndBug/add-and-commit@v10
+      with:
+        cwd: dokka
+        message: Add/update Dokka documentation for v${{ steps.version.outputs.version }}

@@ -1,0 +1,47 @@
+name: Generate Dokka documentation
+description: Generate Dokka documentation for the latest release
+
+inputs:
+  dokka-branch:
+    description: Branch containing the Dokka documentation
+    required: false
+    default: dokka
+
+outputs:
+  version:
+    description: Latest release version
+    value: ${{ steps.version.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Extract latest release version
+      id: version
+      shell: bash
+      run: |
+        VERSION="$(./gradlew printLatestReleaseVersion --quiet || true)"
+        echo "Latest release version is $VERSION"
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+    - name: Checkout release tag
+      # If there is no latest release version, we can simply skip this checkout: the version from the current branch
+      # (presumably 0.1.0-SNAPSHOT or something similar) will be used
+      if: steps.version.outputs.version != ''
+      uses: actions/checkout@v4
+      with:
+        ref: v${{ steps.version.outputs.version }}
+        path: source
+        fetch-depth: 0
+
+    # IMPORTANT: Checkout of Dokka branch is done BEFORE generating docs
+    - name: Checkout Dokka branch
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.dokka-branch }}
+        path: dokka
+        fetch-depth: 0
+
+    - name: Generate Dokka documentation
+      shell: bash
+      working-directory: source
+      run: ./gradlew dokkaGenerateHtml
