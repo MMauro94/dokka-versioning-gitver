@@ -27,7 +27,7 @@ runs:
       # If there is no latest release version, we can simply skip this checkout: the version from the current branch
       # (presumably 0.1.0-SNAPSHOT or something similar) will be used
       if: steps.version.outputs.version != ''
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: v${{ steps.version.outputs.version }}
         path: source
@@ -35,7 +35,7 @@ runs:
 
     # IMPORTANT: Checkout of Dokka branch is done BEFORE generating docs
     - name: Checkout Dokka branch
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: ${{ inputs.dokka-branch }}
         path: dokka
