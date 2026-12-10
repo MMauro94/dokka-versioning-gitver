@@ -19,10 +19,20 @@ jobs:
       - name: Binary Compatibility Validation
         run: ./gradlew checkKotlinAbi --scan
 
+  ktlint:
+    name: "Run Ktlint"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup project
+        uses: $/.github/actions/setup
+
+      - name: Run Ktlint
+        run: ./gradlew ktlintCheck --scan
+
   test:
     runs-on: "ubuntu-latest"
     name: Run unit tests
-    needs: [abi]
+    needs: [abi, ktlint]
     steps:
       - name: Setup project
         uses: $/.github/actions/setup

@@ -2,7 +2,7 @@
 dokka = "2.3.0"
 gitver = "0.3.0"
 kotest = "6.2.7"
-ktlint-plugin = "14.2.0"
+ktlint-plugin = "15.0.0"
 mockk = "1.14.13"
 vanniktechMavenPublish = "0.37.0"
 semver = "3.1.0"
