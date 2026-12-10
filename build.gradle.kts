@@ -2,9 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
     kotlin("jvm") version "2.5.0"
-    // TODO add once plugin supports Ktlint 2.0+
-    // https://github.com/JLLeitschuh/ktlint-gradle/issues/1151
-    // alias(libs.plugins.ktlint)
+    alias(libs.plugins.ktlint)
     id("java-gradle-plugin")
     alias(libs.plugins.mavenPublish)
     id("dev.mmauro.gitver") version "0.3.0"
@@ -26,6 +24,10 @@ gradlePlugin {
             description = "Small Gradle pluign integrating the Dokka versioning plugin with gitver"
         }
     }
+}
+
+ktlint {
+    version.set("2.0.0")
 }
 
 dependencies {
