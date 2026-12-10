@@ -30,7 +30,7 @@ runs:
     # IMPORTANT: Checkout of Dokka branch is done AFTER generating docs
     # This way the generated docs DO NOT contain a copy of docs of older versions
     - name: Checkout documentation branch
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: ${{ inputs.dokka-branch }}
         path: dokka
