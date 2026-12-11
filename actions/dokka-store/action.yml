@@ -17,7 +17,7 @@ runs:
   steps:
     - name: Generate Dokka documentation
       shell: bash
-      run: ./gradlew ${{ inputs.gradle-task }}
+      run: ./gradlew "${{ inputs.gradle-task }}"
 
     - name: Extract current version
       id: version
