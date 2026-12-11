@@ -23,15 +23,12 @@ runs:
         echo "Latest release version is $VERSION"
         echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-    - name: Checkout release tag
+    - name: Checkout latest release tag
       # If there is no latest release version, we can simply skip this checkout: the version from the current branch
       # (presumably 0.1.0-SNAPSHOT or something similar) will be used
       if: steps.version.outputs.version != ''
-      uses: actions/checkout@v7
-      with:
-        ref: v${{ steps.version.outputs.version }}
-        path: source
-        fetch-depth: 0
+      shell: bash
+      run: git checkout "v${{ steps.version.outputs.version }}"
 
     # IMPORTANT: Checkout of Dokka branch is done BEFORE generating docs
     - name: Checkout Dokka branch
@@ -43,5 +40,4 @@ runs:
 
     - name: Generate Dokka documentation
       shell: bash
-      working-directory: source
       run: ./gradlew dokkaGenerateHtml
