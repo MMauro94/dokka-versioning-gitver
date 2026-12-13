@@ -46,4 +46,4 @@ runs:
     - name: Generate Dokka documentation
       shell: bash
       run: |
-        ./gradlew dokkaGenerateHtml ${{ inputs.dokka-info == 'true' && '--info' || '' }}
+        ./gradlew dokkaGenerateHtml ${{ inputs.info == 'true' && '--info' || '' }}
