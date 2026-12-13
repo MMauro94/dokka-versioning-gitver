@@ -7,6 +7,11 @@ inputs:
     required: false
     default: dokka
 
+  info:
+    description: Whether to enable Gradle info logging (--info)
+    required: false
+    default: 'false'
+
 outputs:
   version:
     description: Latest release version
@@ -40,4 +45,5 @@ runs:
 
     - name: Generate Dokka documentation
       shell: bash
-      run: ./gradlew dokkaGenerateHtml
+      run: |
+        ./gradlew dokkaGenerateHtml ${{ inputs.dokka-info == 'true' && '--info' || '' }}
