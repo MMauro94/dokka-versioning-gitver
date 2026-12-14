@@ -1,5 +1,5 @@
 [versions]
-dokka = "2.3.0"
+dokka = "2.3.1"
 gitver = "0.3.0"
 kotest = "6.2.7"
 ktlint-plugin = "15.0.0"
